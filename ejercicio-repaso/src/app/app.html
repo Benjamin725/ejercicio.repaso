@@ -1,0 +1,84 @@
+
+@if (usuarioLogueado) { 
+  <p>Bienvenido, {{ Nombre }}!</p> 
+  <button (click)="CerrarSesion()">
+    Cerrar sesión
+  </button>
+} @else { 
+  <p>Inicia sesion</p> 
+  <button (click)="IniciarSesion()">
+Iniciar sesion
+  </button>
+   
+} 
+
+ <hr>
+
+
+@for (producto of productos; track producto.id; let i = $index) { 
+
+  <div>
+    <strong>{{ i + 1 }}. {{ producto.nombre }} </strong>- ${{ producto.precio }}
+  </div>
+
+  @if (last) { 
+    <p>— Fin de la lista —</p> 
+  } 
+} 
+
+<hr>
+
+<button (click)="vaciarLista()">Vaciar lista</button>
+
+@for (producto of productos; track producto.id; let i = $index) { 
+
+  <div>
+    <strong>{{ i + 1 }}. {{ producto.nombre }} </strong>- ${{ producto.precio }}
+  </div>
+
+  @if (last) { 
+    <p>— Fin de la lista —</p> 
+  } 
+} 
+
+@empty{
+  <p>No hay productos disponibles. </p>
+}
+<hr>
+
+<input [(ngModel)]='busqueda' placeholder='Buscar producto...'> 
+<p>{{ productosFiltrados.length }}</p> 
+
+
+@for (p of productosFiltrados; track producto.id; let i = $index) { 
+
+  <div>
+    <strong>{{ i + 1 }}. {{ productos.nombre }} </strong>- ${{ productos.precio }}
+  </div>
+}
+@empty{
+  <p>No hay productos disponibles. '{{ busqueda }}'</p>
+}
+<hr>
+
+<select [(ngModel)]="categoria">
+<option value="electronica">Electronica</option>
+<option value="ropa">Ropa</option>
+<option value="comida">Comida</option>
+<option value="otro">Otro</option>
+</select>
+
+@switch(categoria){
+  @case ('electronica'){
+    <p>💻Categoria: Electronica</p>
+  }
+  @case ('ropa') { 
+    <p>👕Categoria: Ropa</p> 
+  } 
+  @case ('usuario') { 
+    <p>🍔Categoria: Comida</p> 
+  } 
+  @default { 
+    <p>🍱Categoria: General</p> 
+  } 
+}
